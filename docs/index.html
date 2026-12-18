@@ -1,1 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080e1b">
+  <meta name="description" content="LoMe — intelligent hospital wayfinding and spatial optimization.">
+  <title>LoMe — Intelligent Hospital Navigation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080e1b;
+      --panel: #0e1929;
+      --panel2: #111f32;
+      --line: rgba(160, 190, 220, .13);
+      --text: #edf5ff;
+      --muted: #91a4ba;
+      --cyan: #5ee7f2;
+      --blue: #6c9cff;
+      --green: #73e0b0;
+      --radius: 22px
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Manrope, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden
+    }
+
+    body:before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background: radial-gradient(ellipse at 75% 4%, rgba(34, 115, 157, .17), transparent 36%), radial-gradient(ellipse at 5% 42%, rgba(55, 83, 151, .12), transparent 35%), linear-gradient(rgba(255, 255, 255, .018) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .018) 1px, transparent 1px);
+      background-size: auto, auto, 48px 48px, 48px 48px
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .wrap {
+      width: min(1160px, calc(100% - 48px));
+      margin: auto
+    }
+
+    nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 21px;
+      letter-spacing: -.7px
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), #5795ff);
+      display: grid;
+      place-items: center;
+      color: #071321;
+      box-shadow: 0 0 28px #5ee7f233
+    }
+
+    .brand-mark svg {
+      width: 22px
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 30px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700
+    }
+
+    .navlinks a:hover {
+      color: var(--cyan)
+    }
+
+    .navtag {
+      font: 11px 'DM Mono';
+      color: var(--cyan);
+      border: 1px solid #5ee7f244;
+      padding: 8px 12px;
+      border-radius: 99px;
+      letter-spacing: 1px
+    }
+
+    .hero {
+      padding: 105px 0 86px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 60px;
+      align-items: center;
+      min-height: 640px
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--cyan);
+      font: 11px 'DM Mono';
+      letter-spacing: 1.7px;
+      text-transform: uppercase
+    }
+
+    .pulse {
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--green);
+      animation: pulse 1.8s infinite
+    }
+
+    h1 {
+      font-size: clamp(48px, 6.2vw, 76px);
+      line-height: 1.04;
+      letter-spacing: -4px;
+      margin: 22px 0 24px;
+      font-weight: 800
+    }
+
+    .gradient {
+      background: linear-gradient(100deg, #f3f8ff 5%, #8feaf0 55%, #7ba7ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .hero p {
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--muted);
+      max-width: 560px
+    }
+
+    .actions {
+      display: flex;
+      gap: 13px;
+      margin-top: 32px;
+      flex-wrap: wrap
+    }
+
+    .btn {
+      padding: 13px 19px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: .25s;
+      border: 1px solid var(--line)
+    }
+
+    .btn-primary {
+      background: linear-gradient(110deg, var(--cyan), #80caff);
+      color: #071321;
+      border: 0;
+      box-shadow: 0 8px 30px #5ee7f222
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.08)
+    }
+
+    .btn-ghost {
+      color: var(--text);
+      background: #ffffff08
+    }
+
+    .hero-note {
+      display: flex;
+      gap: 18px;
+      margin-top: 38px;
+      color: var(--muted);
+      font-size: 11px;
+      font-family: 'DM Mono';
+      letter-spacing: .5px
+    }
+
+    .hero-note span {
+      display: flex;
+      align-items: center;
+      gap: 7px
+    }
+
+    .tiny-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--blue);
+      border-radius: 50%
+    }
+
+    .visual {
+      position: relative;
+      min-height: 440px;
+      display: grid;
+      place-items: center
+    }
+
+    .orbit {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border: 1px solid #5ee7f21c;
+      border-radius: 50%;
+      animation: rotate 36s linear infinite
+    }
+
+    .orbit:before,
+    .orbit:after {
+      content: "";
+      position: absolute;
+      border: 1px dashed #6c9cff30;
+      border-radius: 50%;
+      inset: 32px
+    }
+
+    .orbit:after {
+      inset: 75px;
+      border-style: solid;
+      border-color: #5ee7f215
+    }
+
+    .map-card {
+      position: relative;
+      width: min(100%, 440px);
+      padding: 19px;
+      border: 1px solid #a6d9f329;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #13263bdf, #0b1525f2);
+      box-shadow: 0 35px 100px #0008, 0 0 55px #4bdce012;
+      backdrop-filter: blur(16px);
+      animation: float 6s ease-in-out infinite
+    }
+
+    .map-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px
+    }
+
+    .map-title {
+      font-size: 12px;
+      font-weight: 800
+    }
+
+    .live {
+      font: 9px 'DM Mono';
+      color: var(--green);
+      letter-spacing: 1px
+    }
+
+    .live:before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+      margin-right: 7px
+    }
+
+    .floor {
+      font: 10px 'DM Mono';
+      color: var(--muted);
+      margin-bottom: 10px
+    }
+
+    .floorplan {
+      height: 255px;
+      border: 1px solid #8da9c31c;
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(90deg, transparent 49.7%, #91b6d51b 50%, transparent 50.3%), linear-gradient(transparent 49.7%, #91b6d51b 50%, transparent 50.3%), #0a1726;
+      background-size: 34px 34px
+    }
+
+    .room {
+      position: absolute;
+      border: 1px solid #8fb2d34d;
+      background: #172d42;
+      border-radius: 5px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #9eb6ca;
+      font: 8px 'DM Mono';
+      padding: 4px
+    }
+
+    .r1 {
+      left: 5%;
+      top: 8%;
+      width: 25%;
+      height: 28%
+    }
+
+    .r2 {
+      left: 37%;
+      top: 8%;
+      width: 25%;
+      height: 28%;
+      border-color: #5ee7f2a0;
+      background: #123d4b
+    }
+
+    .r3 {
+      right: 5%;
+      top: 8%;
+      width: 25%;
+      height: 28%
+    }
+
+    .r4 {
+      left: 5%;
+      bottom: 8%;
+      width: 25%;
+      height: 28%
+    }
+
+    .r5 {
+      left: 37%;
+      bottom: 8%;
+      width: 25%;
+      height: 28%
+    }
+
+    .r6 {
+      right: 5%;
+      bottom: 8%;
+      width: 25%;
+      height: 28%;
+      border-color: #73e0b0a0;
+      background: #153b37
+    }
+
+    .route {
+      position: absolute;
+      left: 17%;
+      top: 22%;
+      width: 66%;
+      height: 58%;
+      border: 2px dashed var(--cyan);
+      border-left-color: transparent;
+      border-bottom-color: transparent;
+      border-radius: 0 22px 0 0;
+      filter: drop-shadow(0 0 5px #5ee7f2);
+      animation: routeGlow 2.5s ease-in-out infinite
+    }
+
+    .pin {
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border: 3px solid #071321;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 0 4px #5ee7f244;
+      left: 48%;
+      top: 48%;
+      animation: pulse 2s infinite
+    }
+
+    .map-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      font: 9px 'DM Mono';
+      color: var(--muted)
+    }
+
+    .map-footer strong {
+      color: var(--cyan);
+      font-weight: 500
+    }
+
+    .float-chip {
+      position: absolute;
+      padding: 12px 15px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #102238ed;
+      box-shadow: 0 15px 40px #0005;
+      font-size: 10px;
+      animation: float 5s ease-in-out infinite
+    }
+
+    .float-chip b {
+      display: block;
+      font: 18px 'DM Mono';
+      color: var(--cyan)
+    }
+
+    .chip-a {
+      top: 12%;
+      right: -2%
+    }
+
+    .chip-b {
+      bottom: 12%;
+      left: -4%;
+      animation-delay: -2s
+    }
+
+    .chip-b b {
+      color: var(--green)
+    }
+
+    .section {
+      padding: 86px 0;
+      border-top: 1px solid var(--line)
+    }
+
+    .section-head {
+      max-width: 650px;
+      margin-bottom: 38px
+    }
+
+    .kicker {
+      color: var(--cyan);
+      font: 10px 'DM Mono';
+      letter-spacing: 1.8px;
+      text-transform: uppercase
+    }
+
+    .section h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.15;
+      letter-spacing: -1.8px;
+      margin: 12px 0
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.85
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px
+    }
+
+    .stat,
+    .feature,
+    .algorithm,
+    .case-panel {
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, #112035aa, #0c1726cc);
+      border-radius: var(--radius);
+      padding: 25px;
+      transition: .3s
+    }
+
+    .stat:hover,
+    .feature:hover {
+      transform: translateY(-5px);
+      border-color: #5ee7f255
+    }
+
+    .stat strong {
+      font: 36px 'DM Mono';
+      letter-spacing: -2px;
+      color: var(--cyan)
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 7px
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: #5ee7f214;
+      border: 1px solid #5ee7f229;
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      margin-bottom: 20px
+    }
+
+    .feature-icon svg {
+      width: 21px;
+      height: 21px
+    }
+
+    .feature h3 {
+      font-size: 15px;
+      margin: 0 0 9px
+    }
+
+    .feature p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin: 0
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch
+    }
+
+    .algorithm h3,
+    .case-panel h3 {
+      font-size: 18px;
+      margin: 12px 0
+    }
+
+    .algorithm p,
+    .case-panel p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.85
+    }
+
+    .steps {
+      display: grid;
+      gap: 13px;
+      margin-top: 22px
+    }
+
+    .step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 12px;
+      color: #c1d0df
+    }
+
+    .step-num {
+      font: 10px 'DM Mono';
+      color: var(--cyan);
+      border: 1px solid #5ee7f244;
+      border-radius: 7px;
+      padding: 5px 7px
+    }
+
+    .formula {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #071321;
+      border: 1px solid var(--line);
+      font: 12px 'DM Mono';
+      color: var(--cyan);
+      text-align: center
+    }
+
+    .case-panel {
+      background: radial-gradient(ellipse at 90% 0%, #1a4c5a55, transparent 45%), linear-gradient(145deg, #112438, #0c1726)
+    }
+
+    .metric {
+      margin: 27px 0
+    }
+
+    .metric-line {
+      display: flex;
+      justify-content: space-between;
+      font: 10px 'DM Mono';
+      color: var(--muted);
+      margin-bottom: 8px
+    }
+
+    .bar {
+      height: 8px;
+      border-radius: 10px;
+      background: #26384b;
+      overflow: hidden;
+      margin-bottom: 16px
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #6c9cff, var(--cyan));
+      animation: grow 1.8s ease-out both
+    }
+
+    .bar.after i {
+      background: linear-gradient(90deg, #45cda8, #8cf0cf)
+    }
+
+    .result {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      background: #73e0b010;
+      border: 1px solid #73e0b033;
+      border-radius: 13px
+    }
+
+    .result strong {
+      font: 27px 'DM Mono';
+      color: var(--green)
+    }
+
+    .result span {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .audience {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px
+    }
+
+    .audience-card {
+      padding: 21px 0;
+      border-top: 1px solid var(--line)
+    }
+
+    .audience-card small {
+      font: 10px 'DM Mono';
+      color: var(--cyan);
+      letter-spacing: 1px
+    }
+
+    .audience-card h3 {
+      font-size: 15px;
+      margin: 9px 0
+    }
+
+    .audience-card p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin: 0
+    }
+
+    footer {
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font: 10px 'DM Mono';
+      letter-spacing: .4px
+    }
+
+    .footer-brand {
+      color: var(--text);
+      font: 800 15px Manrope
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-12px)
+      }
+    }
+
+    @keyframes rotate {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 #73e0b055
+      }
+
+      50% {
+        opacity: .65;
+        box-shadow: 0 0 0 7px #73e0b000
+      }
+    }
+
+    @keyframes routeGlow {
+      50% {
+        opacity: .45
+      }
+    }
+
+    @keyframes grow {
+      from {
+        width: 0
+      }
+    }
+
+    @media(max-width:850px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 75px 0 60px;
+        gap: 20px
+      }
+
+      .visual {
+        min-height: 420px
+      }
+
+      .chip-a {
+        right: 0
+      }
+
+      .chip-b {
+        left: 0
+      }
+
+      .feature-grid,
+      .audience {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .split {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:560px) {
+      .wrap {
+        width: min(100% - 32px, 1160px)
+      }
+
+      nav {
+        height: 70px
+      }
+
+      .navlinks {
+        display: none
+      }
+
+      .hero {
+        padding-top: 62px
+      }
+
+      h1 {
+        letter-spacing: -2.7px
+      }
+
+      .visual {
+        min-height: 370px
+      }
+
+      .orbit {
+        width: 330px;
+        height: 330px
+      }
+
+      .map-card {
+        padding: 13px
+      }
+
+      .floorplan {
+        height: 220px
+      }
+
+      .chip-a {
+        top: 0
+      }
+
+      .chip-b {
+        bottom: 0
+      }
+
+      .stats,
+      .feature-grid,
+      .audience {
+        grid-template-columns: 1fr
+      }
+
+      .section {
+        padding: 65px 0
+      }
+
+      footer {
+        gap: 12px;
+        align-items: flex-start;
+        flex-direction: column
+      }
+
+      .hero-note {
+        flex-wrap: wrap
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *:before,
+      *:after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition: none !important
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.2">
+            <path d="M12 3v18M3 12h18M6.5 6.5l11 11m0-11-11 11" />
+            <circle cx="12" cy="12" r="4" />
+          </svg></span>LoMe</a>
+      <div class="navlinks"><a href="#overview">Overview</a><a href="#features">Capabilities</a><a
+          href="#technology">Technology</a><a href="#results">Results</a></div>
+      <span class="navtag">HEALTHCARE / SYSTEMS</span>
+    </nav>
+
+    <main id="top">
+      <section class="hero">
+        <div>
+          <div class="eyebrow"><i class="pulse"></i> Intelligent hospital infrastructure</div>
+          <h1>Better routes.<br><span class="gradient">Smarter spaces.</span></h1>
+          <p>LoMe reimagines how people and resources move through hospitals. By combining intelligent wayfinding with
+            spatial layout optimization, it helps make complex healthcare environments easier to navigate and more
+            efficient to operate.</p>
+          <div class="actions"><a class="btn btn-primary" href="#overview">Explore the system <span>↗</span></a><a
+              class="btn btn-ghost" href="#results">View optimization results <span>↓</span></a></div>
+          <div class="hero-note"><span><i class="tiny-dot"></i> MULTI-FLOOR NAVIGATION</span><span><i
+                class="tiny-dot"></i> A* PATHFINDING</span><span><i class="tiny-dot"></i> SPATIAL OPTIMIZATION</span>
+          </div>
+        </div>
+        <div class="visual" aria-label="Illustrative hospital floor map with a highlighted route">
+          <div class="orbit"></div>
+          <div class="map-card">
+            <div class="map-head"><span class="map-title">FACILITY OVERVIEW</span><span class="live">ROUTE
+                PREVIEW</span></div>
+            <div class="floor">GROUND FLOOR &nbsp; / &nbsp; SCHEMATIC VIEW</div>
+            <div class="floorplan">
+              <div class="room r1">EMERGENCY</div>
+              <div class="room r2">TRAUMA BAY</div>
+              <div class="room r3">RADIOLOGY</div>
+              <div class="room r4">OUTPATIENT</div>
+              <div class="room r5">CENTRAL LIFT</div>
+              <div class="room r6">ICU</div>
+              <div class="route"></div>
+              <div class="pin"></div>
+            </div>
+            <div class="map-footer"><span>ROUTING ENGINE <strong> A* </strong></span><span>LAYOUT STATUS <strong>
+                  OPTIMIZED</strong></span></div>
+          </div>
+          <div class="float-chip chip-a">TRANSIT DISTANCE<b>894.92 m</b></div>
+          <div class="float-chip chip-b">EFFICIENCY GAIN<b>+37.0%</b></div>
+        </div>
+      </section>
+
+      <section class="section" id="overview">
+        <div class="section-head reveal">
+          <div class="kicker">01 / The concept</div>
+          <h2>One system. Two sides of the same problem.</h2>
+          <p>Hospitals are complex spatial environments. LoMe addresses both how facilities are organized and how people
+            navigate them—connecting architectural decisions with practical, everyday movement.</p>
+        </div>
+        <div class="stats reveal">
+          <div class="stat"><strong>37%</strong><span>Reduction in critical transit distance in the simulated
+              layout</span></div>
+          <div class="stat"><strong>3</strong><span>Floors represented in the clinical layout case study</span></div>
+          <div class="stat"><strong>4,000</strong><span>Maximum optimization iterations in the described
+              algorithm</span></div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="section-head reveal">
+          <div class="kicker">02 / Core capabilities</div>
+          <h2>Designed around real hospital workflows.</h2>
+          <p>From finding a destination to evaluating the placement of critical departments, each capability targets a
+            different source of operational friction.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M3 7h8v6H3zM13 3h8v6h-8zM13 11h8v10h-8zM3 15h8v6H3z" />
+              </svg></div>
+            <h3>Multi-floor wayfinding</h3>
+            <p>Interactive floor maps and A* pathfinding help patients, visitors, and staff find destinations across
+              complex facilities.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M4 20V9l8-5 8 5v11H4Z" />
+                <path d="M9 20v-6h6v6M8 10h.01M16 10h.01" />
+              </svg></div>
+            <h3>Room occupancy visibility</h3>
+            <p>Room utilization status gives facility teams a clearer view of space usage and potential operational
+              bottlenecks.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 3 3.5 7.5v5c0 4.5 3.6 7.5 8.5 8.5 4.9-1 8.5-4 8.5-8.5v-5L12 3Z" />
+                <path d="m8 12 2.5 2.5L16 9" />
+              </svg></div>
+            <h3>Emergency route planning</h3>
+            <p>Optimized paths support staff movement toward high-acuity areas, where unnecessary distance can add
+              critical delay.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-6" />
+                <path d="M16 7h3v3" />
+              </svg></div>
+            <h3>Spatial layout optimization</h3>
+            <p>A constrained Hill Climbing approach explores alternative department placements to reduce distances
+              between critical units.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M4 5h16v14H4zM8 9h8M8 13h5M8 16h3" />
+              </svg></div>
+            <h3>Geometric constraints</h3>
+            <p>Area-consistency checks reject unsuitable swaps and preserve fixed spaces and essential circulation
+              structures.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg></div>
+            <h3>Workflow-aware planning</h3>
+            <p>Critical links such as Emergency–Trauma, Operating Room–ICU, and Radiology–Emergency guide the
+              optimization objective.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="technology">
+        <div class="section-head reveal">
+          <div class="kicker">03 / Under the hood</div>
+          <h2>Algorithms with a spatial purpose.</h2>
+          <p>LoMe combines a route-finding layer with a constrained local-search optimizer. One computes paths through
+            the facility; the other evaluates how the facility itself could be arranged more efficiently.</p>
+        </div>
+        <div class="split">
+          <article class="algorithm reveal">
+            <div class="kicker">Navigation engine</div>
+            <h3>A* pathfinding</h3>
+            <p>The navigation layer calculates routes through the hospital's floor structure, supporting wayfinding
+              across multiple levels and helping users reach their selected destination.</p>
+            <div class="steps">
+              <div class="step"><span class="step-num">01</span><span>Represent floor layouts as navigable spatial
+                  structures.</span></div>
+              <div class="step"><span class="step-num">02</span><span>Search for a path between the selected origin and
+                  destination.</span></div>
+              <div class="step"><span class="step-num">03</span><span>Present the route through an interactive floor-map
+                  experience.</span></div>
+            </div>
+          </article>
+          <article class="algorithm reveal">
+            <div class="kicker">Layout optimization engine</div>
+            <h3>Constrained Hill Climbing</h3>
+            <p>The optimizer tests swaps between eligible spatial slots, keeps improvements to the distance objective,
+              and rejects candidates that violate geometric constraints.</p>
+            <div class="steps">
+              <div class="step"><span class="step-num">01</span><span>Identify movable spaces while preserving fixed and
+                  circulation areas.</span></div>
+              <div class="step"><span class="step-num">02</span><span>Check area compatibility before attempting a
+                  swap.</span></div>
+              <div class="step"><span class="step-num">03</span><span>Evaluate critical-link distances and retain better
+                  layouts.</span></div>
+            </div>
+            <div class="formula">minimize&nbsp; f(S) = Σ δ(rᵢ, rⱼ)</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="results">
+        <div class="section-head reveal">
+          <div class="kicker">04 / Simulation results</div>
+          <h2>Measurable improvement in the case study.</h2>
+          <p>A three-floor clinical layout model was used to evaluate the effect of rearranging selected departments
+            while keeping the core circulation structure fixed.</p>
+        </div>
+        <div class="case-panel reveal">
+          <div class="kicker">Clinical adjacency realignment / simulated result</div>
+          <h3>Critical transit distance</h3>
+          <p>The optimization focused on high-dependency relationships, including Emergency Room ↔ Trauma Bay, Operating
+            Room ↔ ICU, and Radiology ↔ Emergency Room.</p>
+          <div class="metric">
+            <div class="metric-line"><span>ORIGINAL LAYOUT</span><span>1,420.50 m</span></div>
+            <div class="bar"><i style="width:100%"></i></div>
+            <div class="metric-line"><span>OPTIMIZED LAYOUT</span><span>894.92 m</span></div>
+            <div class="bar after"><i style="width:63%"></i></div>
+          </div>
+          <div class="result"><strong>−37.0%</strong><span>Lower total critical-link distance in this simulated layout
+              comparison.</span></div>
+        </div>
+      </section>
+
+      <section class="section" id="users">
+        <div class="section-head reveal">
+          <div class="kicker">05 / Who it supports</div>
+          <h2>Built for everyone moving through care.</h2>
+        </div>
+        <div class="audience">
+          <div class="audience-card reveal"><small>01 / ADMINISTRATION</small>
+            <h3>Hospital planners</h3>
+            <p>Explore alternative department arrangements and evaluate spatial relationships before renovations or new
+              layouts.</p>
+          </div>
+          <div class="audience-card reveal"><small>02 / CLINICAL TEAMS</small>
+            <h3>Medical staff</h3>
+            <p>Find destinations and plan movement between departments, supporting more efficient clinical workflows.
+            </p>
+          </div>
+          <div class="audience-card reveal"><small>03 / VISITORS</small>
+            <h3>Patients & visitors</h3>
+            <p>Navigate unfamiliar, multi-floor facilities with clearer destination guidance and mapped routes.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer><span class="footer-brand">LoMe<span style="color:var(--cyan)">.</span></span><span>SMART HOSPITAL
+        NAVIGATION SYSTEM</span><span>Designed for better movement through care.</span></footer>
+  </div>
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+
+</html>
